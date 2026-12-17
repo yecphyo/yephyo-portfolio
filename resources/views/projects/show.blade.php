@@ -4,108 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $project->title }} | Ye Phyo Ko</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; }
         body {
-            margin: 0;
-            background: #0f172a;
+            background: #0b1120;
             color: #e2e8f0;
             font-family: Arial, sans-serif;
-            line-height: 1.7;
         }
-        main { max-width: 900px; margin: auto; padding: 35px 22px; }
-        a { color: #a78bfa; text-decoration: none; }
-        .back { display: inline-block; margin-bottom: 35px; }
-        .tag { color: #a78bfa; font-weight: bold; }
-        h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.2; }
-        h2 { font-size: 23px; }
-        .muted { color: #94a3b8; }
-        .card {
-            background: #1e293b;
-            padding: 24px;
-            border-radius: 12px;
-            margin: 20px 0;
+        .navbar { background: #111827; }
+        .detail-card {
+            background: #151f32;
+            border: 1px solid #29364d;
+            border-radius: 18px;
         }
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-        .skills span {
-            background: #334155;
+        .text-purple { color: #a78bfa; }
+        .section-title {
+            border-left: 4px solid #8b5cf6;
+            padding-left: 12px;
+        }
+        .tech-badge {
+            background: #292044;
             color: #c4b5fd;
-            padding: 8px 14px;
+            border: 1px solid #6d28d9;
+            padding: 9px 14px;
             border-radius: 20px;
-            font-size: 14px;
-        }
-        .btn {
             display: inline-block;
+            margin: 4px;
+        }
+        .btn-purple {
             background: #7c3aed;
             color: white;
-            padding: 11px 18px;
-            border-radius: 8px;
-            margin: 8px 8px 0 0;
+            border: 0;
         }
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #94a3b8;
-        }
+        .btn-purple:hover { background: #6d28d9; color: white; }
     </style>
 </head>
 <body>
-<main>
-    <a class="back" href="/projects">← Back to Projects</a>
 
-    <p class="tag">PROJECT DETAILS</p>
-    <h1>{{ $project->title }}</h1>
-    <p class="muted">{{ $project->description }}</p>
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Ye Phyo Ko</a>
+        <a href="{{ route('projects.index') }}" class="btn btn-outline-light btn-sm">
+            All Projects
+        </a>
+    </div>
+</nav>
 
-    <div class="card">
-        <p class="tag">OVERVIEW</p>
-        <h2>Project Overview</h2>
-        <p>
-            A room rental and booking system designed to support
-            room availability and reservation workflows for
-            individual and group bookings.
-        </p>
+<main class="container py-5">
+    <div class="mb-4">
+        <a href="{{ route('projects.index') }}" class="text-purple text-decoration-none">
+            ← Back to Projects
+        </a>
     </div>
 
-    <div class="card">
-        <p class="tag">BACKEND DEVELOPMENT</p>
-        <h2>Backend Responsibilities</h2>
-        <ul>
-            <li>Developed backend business logic for booking workflows.</li>
-            <li>Implemented room availability and reservation operations.</li>
-            <li>Designed database structures for application data.</li>
-            <li>Maintained backend functionality and application operations.</li>
+    <div class="detail-card p-4 p-md-5">
+        <span class="badge bg-primary mb-3">PROJECT DETAILS</span>
+        <h1 class="display-5 fw-bold mb-3">{{ $project->title }}</h1>
+        <p class="text-secondary">Laravel Backend Development</p>
+
+        <hr class="border-secondary my-4">
+
+        <h3 class="section-title h4 mb-3">Project Overview</h3>
+        <p class="text-secondary lh-lg">{{ $project->description }}</p>
+
+        <h3 class="section-title h4 mt-5 mb-3">Backend Responsibilities</h3>
+        <ul class="text-secondary lh-lg">
+            <li>Developed backend application features.</li>
+            <li>Worked on database management and structures.</li>
+            <li>Implemented application business logic.</li>
+            <li>Worked on API development and integration.</li>
+            <li>Maintained and improved backend functionality.</li>
         </ul>
-    </div>
 
-    <div class="card">
-        <p class="tag">TECH STACK</p>
-        <h2>Technologies Used</h2>
-        <div class="skills">
+        <h3 class="section-title h4 mt-5 mb-3">Technologies Used</h3>
+        <div>
             @foreach(explode(',', $project->technology) as $tech)
-                <span>{{ trim($tech) }}</span>
+                <span class="tech-badge">{{ trim($tech) }}</span>
             @endforeach
         </div>
-    </div>
 
-    @if($project->github_url || $project->demo_url)
-        <div class="card">
-            <h2>Project Links</h2>
+        @if($project->github_url || $project->demo_url)
+            <h3 class="section-title h4 mt-5 mb-3">Project Links</h3>
             @if($project->github_url)
-                <a class="btn" href="{{ $project->github_url }}" target="_blank" rel="noopener">GitHub Repository</a>
+                <a href="{{ $project->github_url }}" target="_blank" rel="noopener"
+                   class="btn btn-outline-light me-2">GitHub</a>
             @endif
             @if($project->demo_url)
-                <a class="btn" href="{{ $project->demo_url }}" target="_blank" rel="noopener">Live Demo</a>
+                <a href="{{ $project->demo_url }}" target="_blank" rel="noopener"
+                   class="btn btn-purple">Live Demo</a>
             @endif
-        </div>
-    @endif
+        @endif
+    </div>
 
-    <a class="btn" href="/projects">View All Projects</a>
-    <a class="btn" href="/">Back to Home</a>
+    <div class="text-center mt-4">
+        <a href="{{ route('projects.index') }}" class="btn btn-purple px-4">
+            Back to All Projects
+        </a>
+    </div>
 </main>
 
-<footer>
-    © {{ date('Y') }} Ye Phyo Ko. All rights reserved.
+<footer class="text-center text-secondary py-4 border-top border-secondary">
+    © {{ date('Y') }} Ye Phyo Ko. All Rights Reserved.
 </footer>
+
 </body>
 </html>
