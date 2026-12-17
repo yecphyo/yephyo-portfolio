@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ye Phyo Ko - Senior PHP Laravel Backend Developer with 8+ years of software development experience.">
+    <title>Ye Phyo Ko | Senior Laravel Backend Developer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080d1a;
+            --surface: #111a2d;
+            --purple: #8b5cf6;
+            --light-purple: #c4b5fd;
+            --muted: #a0aec0;
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+        body {
+            background: var(--bg);
+            color: #f1f5f9;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .navbar {
+            background: rgba(8, 13, 26, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #202b40;
+        }
+
+        .navbar-brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .navbar-brand span { color: var(--purple); }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-size: .93rem;
+            margin: 0 5px;
+        }
+
+        .nav-link:hover { color: var(--light-purple) !important; }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 25%, rgba(124,58,237,.18), transparent 32%),
+                radial-gradient(circle at 10% 80%, rgba(37,99,235,.12), transparent 30%);
+        }
+
+        .hero-label {
+            color: var(--light-purple);
+            background: rgba(139,92,246,.12);
+            border: 1px solid rgba(139,92,246,.35);
+            border-radius: 30px;
+            padding: 9px 17px;
+            display: inline-block;
+            font-size: .85rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            max-width: 650px;
+        }
+
+        .profile-box {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            box-shadow: 0 0 80px rgba(139,92,246,.25);
+        }
+
+        .profile-box i { font-size: 105px; color: white; }
+
+        .btn-main {
+            background: linear-gradient(90deg, #7c3aed, #6366f1);
+            border: none;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .btn-main:hover { color: white; opacity: .9; }
+
+        .btn-outline-custom {
+            border: 1px solid #64748b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9px;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: #111827;
+        }
+
+        .section-padding { padding: 95px 0; }
+
+        .section-label {
+            color: var(--light-purple);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .section-description { color: var(--muted); line-height: 1.9; }
+
+        .surface-card {
+            background: var(--surface);
+            border: 1px solid #26334b;
+            border-radius: 16px;
+            height: 100%;
+            transition: .3s;
+        }
+
+        .surface-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139,92,246,.15);
+            color: var(--light-purple);
+            border-radius: 12px;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .skill-item {
+            display: inline-block;
+            background: #202b42;
+            color: #dbeafe;
+            border: 1px solid #34435e;
+            border-radius: 8px;
+            padding: 8px 13px;
+            margin: 5px 3px;
+            font-size: .9rem;
+        }
+
+        .timeline {
+            border-left: 2px solid #6d4acb;
+            padding-left: 28px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #a78bfa;
+            left: -36px;
+            top: 5px;
+            box-shadow: 0 0 15px #8b5cf6;
+        }
+
+        .project-number {
+            color: var(--light-purple);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .project-card p { color: var(--muted); line-height: 1.8; }
+
+        .contact-link {
+            color: #c4b5fd;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-link:hover { color: white; }
+
+        footer {
+            border-top: 1px solid #26334b;
+            color: var(--muted);
+        }
+
+        .muted { color: var(--muted); }
+
+        @media(max-width: 991px) {
+            .navbar-collapse {
+                background: #111a2d;
+                padding: 15px;
+                border-radius: 12px;
+            }
+            .hero { text-align: center; padding: 100px 0 70px; }
+            .hero-description { margin-left: auto; margin-right: auto; }
+            .profile-box { width: 190px; height: 190px; margin-top: 45px; }
+            .profile-box i { font-size: 80px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">Ye Phyo<span>.</span></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNav" aria-controls="mainNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a href="/files/Ye_Phyo_Ko_CV.pdf" class="btn btn-main btn-sm" download>
+                        <i class="bi bi-download me-1"></i> Download CV
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="hero-label mb-4">
+                    <i class="bi bi-code-slash me-2"></i> Senior Backend Developer
+                </span>
+
+                <h1 class="mt-4">
+                    Hi, I'm <span class="gradient-text">Ye Phyo Ko.</span>
+                    <br>Building Powerful
+                    <br>Backend Systems.
+                </h1>
+
+                <p class="hero-description mt-4">
+                    Senior PHP & Laravel Backend Developer with 8+ years of
+                    software development experience. I build reliable web
+                    applications, RESTful APIs and database-driven systems.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4 justify-content-lg-start justify-content-center">
+                    <a href="/projects" class="btn btn-main">
+                        Explore My Projects <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline-custom">
+                        Contact Me
+                    </a>
+                </div>
+
+                <div class="d-flex gap-4 mt-5 justify-content-lg-start justify-content-center">
+                    <a class="contact-link" href="https://github.com/yecphyo" target="_blank" rel="noopener">
+                        <i class="bi bi-github fs-4"></i>
+                    </a>
+                    <a class="contact-link" href="mailto:yephyoko199@gmail.com">
+                        <i class="bi bi-envelope fs-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="profile-box">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4 border-top border-bottom" style="border-color:#26334b!important;background:#10182a">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <h2 class="gradient-text fw-bold mb-1">8+</h2>
+                <p class="muted mb-0">Years Experience</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="gradient-text fw-bold mb-1">PHP</h2>
+                <p class="muted mb-0">Backend Development</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="gradient-text fw-bold mb-1">REST</h2>
+                <p class="muted mb-0">API Development</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="gradient-text fw-bold mb-1">4+</h2>
+                <p class="muted mb-0">Portfolio Projects</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title mt-3">Focused on building reliable backend solutions.</h2>
+            </div>
+            <div class="col-lg-7">
+                <div class="surface-card p-4 p-md-5">
+                    <p class="section-description mb-3">
+                        I am a software developer specializing in PHP and Laravel
+                        backend development. I have professional experience in
+                        developing web applications, RESTful APIs, database
+                        structures and application business logic.
+                    </p>
+                    <p class="section-description mb-0">
+                        I also have experience with Java and Spring Boot.
+                        I enjoy solving technical problems, improving application
+                        performance and collaborating with development teams
+                        to deliver maintainable software.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="skills" style="background:#0e1627">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">What I Work With</span>
+            <h2 class="section-title mt-3">Technical Skills</h2>
+            <p class="muted">Technologies and tools I use in software development.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="surface-card p-4">
+                    <div class="skill-icon"><i class="bi bi-code-square"></i></div>
+                    <h5 class="fw-bold">Backend Development</h5>
+                    <span class="skill-item">PHP</span>
+                    <span class="skill-item">Laravel</span>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">Spring Boot</span>
+                    <span class="skill-item">REST API</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="surface-card p-4">
+                    <div class="skill-icon"><i class="bi bi-window"></i></div>
+                    <h5 class="fw-bold">Frontend Development</h5>
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">Vue.js</span>
+                    <span class="skill-item">React</span>
+                    <span class="skill-item">Livewire</span>
+                    <span class="skill-item">jQuery</span>
+                    <span class="skill-item">HTML</span>
+                    <span class="skill-item">CSS</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="surface-card p-4">
+                    <div class="skill-icon"><i class="bi bi-database"></i></div>
+                    <h5 class="fw-bold">Database & Tools</h5>
+                    <span class="skill-item">MySQL</span>
+                    <span class="skill-item">PostgreSQL</span>
+                    <span class="skill-item">Git</span>
+                    <span class="skill-item">Docker</span>
+                    <span class="skill-item">AWS Basics</span>
+                    <span class="skill-item">Unit Testing</span>
+                    <span class="skill-item">Agile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="experience">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">Career Journey</span>
+            <h2 class="section-title mt-3">Work Experience</h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="text-purple fw-semibold">2019 – July 2026</span>
+                        <h4 class="fw-bold mt-2">Senior Software Developer</h4>
+                        <h6 class="muted">Innovasia MJ</h6>
+                        <p class="section-description mt-3">
+                            Worked on software development, backend application
+                            features, API development, database management and
+                            web application maintenance.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="text-purple fw-semibold">2018 – 2019</span>
+                        <h4 class="fw-bold mt-2">Java Developer</h4>
+                        <h6 class="muted">Shingenki Ltd.</h6>
+                        <p class="section-description mt-3">
+                            Worked on Java-based software development and
+                            application functionality.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="projects" style="background:#0e1627">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+            <div>
+                <span class="section-label">Selected Work</span>
+                <h2 class="section-title mt-3">Featured Projects</h2>
+                <p class="muted mb-0">A selection of projects from my development experience.</p>
+            </div>
+            <a href="/projects" class="btn btn-outline-custom">
+                View All Projects <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="surface-card project-card p-4">
+                    <span class="project-number">01</span>
+                    <h5 class="fw-bold mt-3">The Branch</h5>
+                    <p class="small">Room rental and booking application with REST APIs, booking logic and Google Authentication integration.</p>
+                    <span class="skill-item">Laravel</span>
+                    <span class="skill-item">MySQL</span>
+                    <a href="/projects/the-branch" class="contact-link d-block mt-4">
+                        View Project <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="surface-card project-card p-4">
+                    <span class="project-number">02</span>
+                    <h5 class="fw-bold mt-3">Messaging / Chat</h5>
+                    <p class="small">Real-time messaging application focused on backend messaging functionality.</p>
+                    <span class="skill-item">Laravel</span>
+                    <span class="skill-item">JavaScript</span>
+                    <a href="/projects/real-time-messaging-chat-system" class="contact-link d-block mt-4">
+                        View Project <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="surface-card project-card p-4">
+                    <span class="project-number">03</span>
+                    <h5 class="fw-bold mt-3">Hostel Booking</h5>
+                    <p class="small">Hostel booking and management application using Java-based backend technologies.</p>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">Spring Boot</span>
+                    <a href="/projects/hostel-booking-management-system" class="contact-link d-block mt-4">
+                        View Project <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="surface-card project-card p-4">
+                    <span class="project-number">04</span>
+                    <h5 class="fw-bold mt-3">Good Asahi</h5>
+                    <p class="small">Social interaction features including authentication, image uploads, likes and comments through APIs.</p>
+                    <span class="skill-item">Laravel</span>
+                    <span class="skill-item">REST API</span>
+                    <a href="/projects/good-asahi" class="contact-link d-block mt-4">
+                        View Project <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="contact">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+         
+cp resources/views/home.blade.php resources/views/home.blade.php.bak
+cat > resources/views/home.blade.php <<'BLADE'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ye Phyo Ko | Laravel Backend Developer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body{background:#080d1a;color:#f1f5f9;font-family:Arial,sans-serif}
+.navbar{background:#111827}
+.nav-link{color:#ddd!important}
+.hero{min-height:85vh;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,#34205d,transparent 40%)}
+.purple{color:#a78bfa}
+.gradient{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800}
+.muted{color:#a0aec0;line-height:1.9}
+.section{padding:85px 0}
+.card-dark{background:#151f32;border:1px solid #29364d;border-radius:16px;height:100%;transition:.3s}
+.card-dark:hover{transform:translateY(-5px);border-color:#8b5cf6}
+.btn-purple{background:#7c3aed;color:white;border:0}
+.btn-purple:hover{background:#6d28d9;color:white}
+.skill{display:inline-block;background:#252e45;color:#c4b5fd;padding:8px 13px;border-radius:8px;margin:4px}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand fw-bold" href="/">Ye Phyo<span class="purple">.</span></a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+<a href="/files/Ye_Phyo_Ko_CV.pdf" download class="btn btn-purple ms-lg-3">Download CV</a>
+</div></div></nav>
+
+<section class="hero" id="home"><div class="container">
+<div class="row align-items-center">
+<div class="col-lg-8">
+<span class="badge bg-dark border border-secondary p-2 purple">Senior Backend Developer</span>
+<h1 class="mt-4">Hi, I'm <span class="gradient">Ye Phyo Ko.</span><br>Building Powerful Backend Systems.</h1>
+<p class="muted mt-4 fs-5">Senior PHP & Laravel Backend Developer with 8+ years of software development experience. I build reliable web applications, RESTful APIs and database-driven systems.</p>
+<a href="/projects" class="btn btn-purple btn-lg mt-3">Explore Projects →</a>
+<a href="#contact" class="btn btn-outline-light btn-lg mt-3 ms-2">Contact Me</a>
+</div>
+<div class="col-lg-4 text-center mt-5 mt-lg-0">
+<div class="rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width:220px;height:220px;background:linear-gradient(135deg,#7c3aed,#2563eb)">
+<i class="bi bi-person-workspace" style="font-size:100px"></i>
+</div></div></div></div></section>
+
+<section class="py-4 border-top border-bottom border-secondary">
+<div class="container"><div class="row text-center g-3">
+<div class="col-6 col-md-3"><h2 class="gradient">8+</h2><p class="muted">Years Experience</p></div>
+<div class="col-6 col-md-3"><h2 class="gradient">PHP</h2><p class="muted">Backend Development</p></div>
+<div class="col-6 col-md-3"><h2 class="gradient">REST</h2><p class="muted">API Development</p></div>
+<div class="col-6 col-md-3"><h2 class="gradient">4+</h2><p class="muted">Projects</p></div>
+</div></div></section>
