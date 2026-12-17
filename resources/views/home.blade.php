@@ -1,177 +1,402 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ye Phyo Ko | Laravel Backend Developer</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<style>
-body{background:#080d1a;color:#f1f5f9;font-family:Arial,sans-serif}
-.navbar{background:#111827}
-.nav-link{color:#ddd!important}
-.hero{min-height:85vh;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,#34205d,transparent 40%)}
-.purple{color:#a78bfa}
-.gradient{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800}
-.muted{color:#a0aec0;line-height:1.9}
-.section{padding:85px 0}
-.card-dark{background:#151f32;border:1px solid #29364d;border-radius:16px;height:100%;transition:.3s}
-.card-dark:hover{transform:translateY(-5px);border-color:#8b5cf6}
-.btn-purple{background:#7c3aed;color:white;border:0}
-.btn-purple:hover{background:#6d28d9;color:white}
-.skill{display:inline-block;background:#252e45;color:#c4b5fd;padding:8px 13px;border-radius:8px;margin:4px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ye Phyo Ko | Laravel Backend Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --surface: #131f33;
+            --border: #263750;
+            --text: #f1f5f9;
+            --muted: #b8c5d8;
+            --blue: #38bdf8;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        .navbar {
+            background: rgba(11,18,32,.96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-brand { color: var(--blue) !important; font-weight: 700; }
+        .nav-link { color: #dce6f3 !important; }
+        .nav-link:hover { color: var(--blue) !important; }
+
+        .hero {
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .accent { color: var(--blue); }
+        .muted { color: var(--muted) !important; }
+
+        .section {
+            padding: 85px 0;
+            scroll-margin-top: 65px;
+        }
+
+        .section-label {
+            color: var(--blue);
+            font-size: .9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            height: 100%;
+        }
+
+        .panel h3, .panel h4 {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .panel p { color: var(--muted); }
+
+        .skill-tag {
+            display: inline-block;
+            background: #1d304b;
+            border: 1px solid #344c6b;
+            color: #e6f2ff;
+            border-radius: 8px;
+            padding: 8px 13px;
+            margin: 5px 4px 5px 0;
+            font-size: .92rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--blue);
+            color: #07111f;
+            border: 1px solid var(--blue);
+            font-weight: 700;
+            padding: 11px 22px;
+        }
+
+        .btn-primary-custom:hover {
+            background: #7dd3fc;
+            color: #07111f;
+        }
+
+        .btn-outline-custom {
+            color: #eaf4ff;
+            border: 1px solid #71849e;
+            padding: 11px 22px;
+        }
+
+        .btn-outline-custom:hover {
+            background: #263750;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            .hero { min-height: auto; padding: 85px 0; }
+            .section { padding: 60px 0; }
+            .panel { padding: 22px; }
+        }
+    </style>
 </head>
+
 <body>
+
+<!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-<div class="container">
-<a class="navbar-brand fw-bold" href="/">Ye Phyo<span class="purple">.</span></a>
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
-<span class="navbar-toggler-icon"></span></button>
-<div class="collapse navbar-collapse" id="nav">
-<ul class="navbar-nav ms-auto">
-<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-<li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-</ul>
-<a href="/files/Ye_Phyo_Ko_CV.pdf" download class="btn btn-purple ms-lg-3">Download CV</a>
-</div></div></nav>
-
-<section class="hero" id="home"><div class="container">
-<div class="row align-items-center">
-<div class="col-lg-8">
-<span class="badge bg-dark border border-secondary p-2 purple">Senior Backend Developer</span>
-<h1 class="mt-4">Hi, I'm <span class="gradient">Ye Phyo Ko.</span><br>Building Powerful Backend Systems.</h1>
-<p class="muted mt-4 fs-5">Senior PHP & Laravel Backend Developer with 8+ years of software development experience. I build reliable web applications, RESTful APIs and database-driven systems.</p>
-<a href="/projects" class="btn btn-purple btn-lg mt-3">Explore Projects →</a>
-<a href="#contact" class="btn btn-outline-light btn-lg mt-3 ms-2">Contact Me</a>
-</div>
-<div class="col-lg-4 text-center mt-5 mt-lg-0">
-<div class="rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width:220px;height:220px;background:linear-gradient(135deg,#7c3aed,#2563eb)">
-<i class="bi bi-person-workspace" style="font-size:100px"></i>
-</div></div></div></div></section>
-
-<section class="py-4 border-top border-bottom border-secondary">
-<div class="container"><div class="row text-center g-3">
-<div class="col-6 col-md-3"><h2 class="gradient">8+</h2><p class="muted">Years Experience</p></div>
-<div class="col-6 col-md-3"><h2 class="gradient">PHP</h2><p class="muted">Backend Development</p></div>
-<div class="col-6 col-md-3"><h2 class="gradient">REST</h2><p class="muted">API Development</p></div>
-<div class="col-6 col-md-3"><h2 class="gradient">4+</h2><p class="muted">Projects</p></div>
-</div></div></section>
-
-<section class="section" id="about">
-<div class="container">
-<div class="row align-items-center g-4">
-<div class="col-lg-5">
-<p class="purple fw-bold">ABOUT ME</p>
-<h2 class="display-5 fw-bold">Building Reliable Backend Solutions.</h2>
-</div>
-<div class="col-lg-7">
-<div class="card-dark p-4">
-<p class="muted">I am a software developer specializing in PHP and Laravel backend development. I have professional experience in developing web applications, RESTful APIs, database structures and application business logic.</p>
-<p class="muted mb-0">I also have experience with Java and Spring Boot. I enjoy solving technical problems, improving application performance and collaborating with development teams to deliver maintainable software.</p>
-</div></div></div></div></section>
-
-<section class="section" id="skills" style="background:#0e1627">
-<div class="container">
-<div class="text-center mb-5">
-<p class="purple fw-bold">WHAT I WORK WITH</p>
-<h2 class="display-5 fw-bold">Technical Skills</h2>
-<p class="muted">Technologies and tools I use in software development.</p>
-</div>
-<div class="row g-4">
-<div class="col-md-6 col-lg-4"><div class="card-dark p-4">
-<i class="bi bi-code-square purple fs-1"></i>
-<h4 class="mt-3">Backend Development</h4>
-<span class="skill">PHP</span><span class="skill">Laravel</span><span class="skill">Java</span><span class="skill">Spring Boot</span><span class="skill">REST API</span>
-</div></div>
-<div class="col-md-6 col-lg-4"><div class="card-dark p-4">
-<i class="bi bi-window purple fs-1"></i>
-<h4 class="mt-3">Frontend Development</h4>
-<span class="skill">JavaScript</span><span class="skill">Vue.js</span><span class="skill">React</span><span class="skill">Livewire</span><span class="skill">jQuery</span><span class="skill">HTML</span><span class="skill">CSS</span>
-</div></div>
-<div class="col-md-6 col-lg-4"><div class="card-dark p-4">
-<i class="bi bi-database purple fs-1"></i>
-<h4 class="mt-3">Database & Tools</h4>
-<span class="skill">MySQL</span><span class="skill">PostgreSQL</span><span class="skill">Git</span><span class="skill">Docker</span><span class="skill">AWS Basics</span><span class="skill">Unit Testing</span><span class="skill">Agile</span>
-</div></div>
-</div></div></section>
-
-<section class="section" id="experience">
-<div class="container">
-<div class="text-center mb-5">
-<p class="purple fw-bold">CAREER JOURNEY</p>
-<h2 class="display-5 fw-bold">Work Experience</h2>
-</div>
-<div class="row justify-content-center"><div class="col-lg-9">
-<div class="card-dark p-4 mb-4">
-<p class="purple fw-bold">2019 – July 2026</p>
-<h4>Senior Software Developer</h4>
-<h6 class="muted">Innovasia MJ</h6>
-<p class="muted mt-3 mb-0">Worked on software development, backend application features, REST API development, database management and web application maintenance.</p>
-</div>
-<div class="card-dark p-4">
-<p class="purple fw-bold">2018 – 2019</p>
-<h4>Java Developer</h4>
-<h6 class="muted">Shingenki Ltd.</h6>
-<p class="muted mt-3 mb-0">Worked on Java-based software development and application functionality.</p>
-</div>
-</div></div></div></section>
-
-<!-- Featured Projects -->
-<section id="projects" class="py-5">
     <div class="container">
-        <div class="mb-4">
-            <p class="text-info fw-semibold mb-1">MY WORK</p>
-            <h2 class="fw-bold">Featured Projects</h2>
-            <p class="text-secondary">Some projects I have worked on.</p>
+        <a class="navbar-brand" href="/">Ye Phyo Ko</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
         </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-9">
+                <p class="section-label mb-3">HELLO, I'M</p>
+                <h1>Ye Phyo Ko</h1>
+                <h2 class="accent fw-bold mt-3">Senior PHP / Laravel Backend Developer</h2>
+                <p class="muted fs-5 mt-4 mb-4">
+                    Backend developer with 8+ years of software development experience,
+                    specializing in PHP, Laravel, REST APIs and database-driven applications.
+                </p>
+                <a href="#projects" class="btn btn-primary-custom me-2">View My Projects</a>
+                <a href="/files/Ye_Phyo_Ko_CV.pdf" class="btn btn-outline-custom" target="_blank">Download CV</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section">
+    <div class="container">
+        <p class="section-label">INTRODUCTION</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="panel">
+            <p class="mb-0">
+                I am a backend software developer with professional experience
+                building web applications and backend systems. My main expertise
+                is PHP and Laravel, including REST API development, database
+                design, authentication, application maintenance and performance
+                improvement. I also have experience working with Java and
+                Spring Boot. I enjoy solving technical problems and building
+                reliable software.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="section">
+    <div class="container">
+        <p class="section-label">WHAT I USE</p>
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="panel">
+                    <h4><i class="bi bi-code-slash accent me-2"></i>Backend</h4>
+                    <div class="mt-3">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">REST API</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel">
+                    <h4><i class="bi bi-window-stack accent me-2"></i>Frontend</h4>
+                    <div class="mt-3">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Livewire</span>
+                        <span class="skill-tag">jQuery</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel">
+                    <h4><i class="bi bi-database accent me-2"></i>Database & Tools</h4>
+                    <div class="mt-3">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS Basics</span>
+                        <span class="skill-tag">Unit Testing</span>
+                        <span class="skill-tag">Agile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="section">
+    <div class="container">
+        <p class="section-label">CAREER JOURNEY</p>
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="panel">
+                    <p class="section-label mb-2">2019 – JULY 2026</p>
+                    <h3>Senior Software Developer</h3>
+                    <h5 class="accent">Innovasia MJ</h5>
+                    <p class="mt-3">
+                        Developed and maintained web applications using
+                        PHP and Laravel, focusing on backend architecture,
+                        business logic and reliable application functionality.
+                    </p>
+                    <ul class="muted mt-3">
+                        <li>Designed and developed RESTful APIs for application features and integrations.</li>
+                        <li>Implemented backend business logic, authentication and authorization.</li>
+                        <li>Designed and maintained relational databases using MySQL and PostgreSQL.</li>
+                        <li>Investigated bugs, identified root causes and delivered reliable fixes.</li>
+                        <li>Improved application performance and maintained existing systems.</li>
+                        <li>Collaborated with team members throughout development and code review.</li>
+                    </ul>
+                    <div>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Git</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="panel">
+                    <p class="section-label mb-2">2018 – 2019</p>
+                    <h3>Java Developer</h3>
+                    <h5 class="accent">Shingenki Ltd.</h5>
+                    <p class="mt-3">
+                        Developed web applications and RESTful backend
+                        services using Java, Spring Boot, and Vue.js.
+                    </p>
+                    <ul class="muted mt-3">
+                        <li>Developed web applications using Java, Spring Boot, and Vue.js.</li>
+                        <li>Integrated backend services with frontend applications.</li>
+                        <li>Worked with application data using MySQL.</li>
+                        <li>Participated in requirements gathering, development, testing, deployment, and maintenance.</li>
+                    </ul>
+                    <div>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section">
+    <div class="container">
+        <p class="section-label">SELECTED WORK</p>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="muted mb-4">
+            Applications and systems I have contributed to developing.
+        </p>
 
         <div class="row g-4">
             <div class="col-md-6">
-                <div class="card card-dark h-100 p-4">
-                    <h4>The Branch</h4>
-                    <p class="text-secondary">Room Rental & Booking System</p>
-                    <p>Room availability, reservation workflows, booking business logic and REST API development.</p>
-                    <div class="mt-auto">
-                        <a href="/projects/the-branch" class="btn btn-outline-info">View Details</a>
+                <div class="panel">
+                    <span class="section-label">01 / LARAVEL</span>
+                    <h3 class="mt-3">The Branch</h3>
+                    <h6 class="muted">Room Rental & Booking System</h6>
+                    <p class="mt-3">
+                        Room availability, reservation workflows,
+                        booking business logic, database structures
+                        and REST API development.
+                    </p>
+                    <div class="mb-3">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">JavaScript</span>
                     </div>
+                    <a href="/projects/the-branch" class="btn btn-outline-custom">
+                        View Project Details
+                    </a>
                 </div>
             </div>
 
             <div class="col-md-6">
-                <div class="card card-dark h-100 p-4">
-                    <h4>Real-time Messaging</h4>
-                    <p class="text-secondary">Chat System</p>
-                    <p>Backend messaging features and real-time communication functionality.</p>
-                    <div class="mt-auto">
-                        <a href="/projects/real-time-messaging-chat-system" class="btn btn-outline-info">View Details</a>
+                <div class="panel">
+                    <span class="section-label">02 / LARAVEL</span>
+                    <h3 class="mt-3">Real-time Messaging</h3>
+                    <h6 class="muted">Chat System</h6>
+                    <p class="mt-3">
+                        A messaging application with backend messaging
+                        features and real-time communication functionality.
+                    </p>
+                    <div class="mb-3">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">MySQL</span>
                     </div>
+                    <a href="/projects/real-time-messaging-chat-system" class="btn btn-outline-custom">
+                        View Project Details
+                    </a>
                 </div>
             </div>
 
             <div class="col-md-6">
-                <div class="card card-dark h-100 p-4">
-                    <h4>Hostel Booking</h4>
-                    <p class="text-secondary">Booking & Management System</p>
-                    <p>A hostel booking and management application built with Java and Spring Boot.</p>
-                    <div class="mt-auto">
-                        <a href="/projects/hostel-booking-management-system" class="btn btn-outline-info">View Details</a>
+                <div class="panel">
+                    <span class="section-label">03 / JAVA</span>
+                    <h3 class="mt-3">Hostel Booking System</h3>
+                    <h6 class="muted">Booking & Management System</h6>
+                    <p class="mt-3">
+                        A hostel booking and management application
+                        developed with Java backend technologies.
+                    </p>
+                    <div class="mb-3">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">MySQL</span>
                     </div>
+                    <a href="/projects/hostel-booking-management-system" class="btn btn-outline-custom">
+                        View Project Details
+                    </a>
                 </div>
             </div>
 
             <div class="col-md-6">
-                <div class="card card-dark h-100 p-4">
-                    <h4>Good Asahi</h4>
-                    <p class="text-secondary">Social Interaction Application</p>
-                    <p>Authentication, image uploads, comments, likes and API integration with JavaScript.</p>
-                    <div class="mt-auto">
-                        <a href="/projects/good-asahi" class="btn btn-outline-info">View Details</a>
+                <div class="panel">
+                    <span class="section-label">04 / LARAVEL</span>
+                    <h3 class="mt-3">Good Asahi</h3>
+                    <h6 class="muted">Social Interaction Application</h6>
+                    <p class="mt-3">
+                        Implemented authentication and authorization,
+                        image uploads, comments and likes with API
+                        integration and JavaScript updates.
+                    </p>
+                    <div class="mb-3">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">JavaScript</span>
                     </div>
+                    <a href="/projects/good-asahi" class="btn btn-outline-custom">
+                        View Project Details
+                    </a>
                 </div>
             </div>
         </div>
@@ -179,27 +404,46 @@ body{background:#080d1a;color:#f1f5f9;font-family:Arial,sans-serif}
 </section>
 
 <!-- Contact -->
-<section id="contact" class="py-5">
+<section id="contact" class="section">
     <div class="container">
-        <div class="card card-dark p-4 p-md-5 text-center">
-            <p class="text-info fw-semibold mb-1">GET IN TOUCH</p>
-            <h2 class="fw-bold mb-3">Let's Work Together</h2>
-            <p class="text-secondary">I am open to Laravel Backend Developer opportunities.</p>
-            <div class="d-flex flex-wrap justify-content-center gap-3 mt-3">
-                <a href="mailto:yephyoko199@gmail.com" class="btn btn-info">Contact Me</a>
-                <a href="https://github.com/yecphyo" target="_blank" class="btn btn-outline-light">GitHub</a>
-                <a href="/files/Ye_Phyo_Ko_CV.pdf" target="_blank" class="btn btn-outline-light">Download CV</a>
+        <div class="panel text-center p-4 p-md-5">
+            <p class="section-label">GET IN TOUCH</p>
+            <h2 class="section-title">Let's Work Together</h2>
+            <p class="muted">
+                I am open to PHP / Laravel Backend Developer opportunities.
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+                <a href="mailto:yephyoko199@gmail.com"
+                   class="btn btn-primary-custom">
+                    <i class="bi bi-envelope me-2"></i>Email Me
+                </a>
+
+                <a href="https://github.com/yecphyo"
+                   target="_blank"
+                   class="btn btn-outline-custom">
+                    <i class="bi bi-github me-2"></i>GitHub
+                </a>
+
+                <a href="/files/Ye_Phyo_Ko_CV.pdf"
+                   target="_blank"
+                   class="btn btn-outline-custom">
+                    <i class="bi bi-file-earmark-pdf me-2"></i>Download CV
+                </a>
             </div>
-            <p class="text-secondary mt-4 mb-0">Email: yephyoko199@gmail.com</p>
-            <p class="text-secondary mb-0">Location: Yangon, Myanmar</p>
+
+            <p class="muted mt-4 mb-0">
+                Yangon, Myanmar · yephyoko199@gmail.com
+            </p>
         </div>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="py-4 text-center border-top border-secondary">
-    <p class="text-secondary mb-0">
-        © {{ date('Y') }} Ye Phyo Ko. Built with Laravel.
+<footer class="py-4 text-center border-top"
+        style="border-color: var(--border) !important;">
+    <p class="muted mb-0">
+        © {{ date('Y') }} Ye Phyo Ko. Built with Laravel & Bootstrap.
     </p>
 </footer>
 
