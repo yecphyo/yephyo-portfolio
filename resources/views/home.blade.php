@@ -90,6 +90,9 @@
         </p>
         <a class="btn" href="/projects">View My Projects</a>
         <a class="btn btn-outline" href="#contact">Contact Me</a>
+        <a class="btn btn-outline" href="/files/Ye_Phyo_Ko_CV.pdf" download>
+            Download My CV
+        </a>
     </section>
 
     <section id="about">
